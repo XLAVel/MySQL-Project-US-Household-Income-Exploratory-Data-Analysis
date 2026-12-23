@@ -1,4 +1,26 @@
 #US HouseHold Income Data Cleaning
+# Before importing USHouseholdIncome.csv
+# Create the table first so ALand and AWater are BIGINT. The import wizard makes them INT,
+# which cannot hold values above 2,147,483,647, and 240 rows are dropped without warning.
+CREATE TABLE IF NOT EXISTS project.ushouseholdincome (
+	row_id INT,
+	id INT,
+	State_Code INT,
+	State_Name TEXT,
+	State_ab TEXT,
+	County TEXT,
+	City TEXT,
+	Place TEXT,
+	Type TEXT,
+	`Primary` TEXT,
+	Zip_Code INT,
+	Area_Code INT,
+	ALand BIGINT,
+	AWater BIGINT,
+	Lat DOUBLE,
+	Lon DOUBLE
+);
+
 # Data Exploration
 SELECT *
 FROM project.ushouseholdincome;
